@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+    <style name="Theme.MyApp1" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/red_2</item>
+        <item name="colorPrimaryDark">@color/red_1</item>
+        <item name="colorAccent">@color/pizzacrust</item>
+
+        <item name="android:fontFamily">@font/pixelfont</item>
+
+        <item name="android:windowBackground">@drawable/bgxml</item>
+    </style>
+
+</resources>
