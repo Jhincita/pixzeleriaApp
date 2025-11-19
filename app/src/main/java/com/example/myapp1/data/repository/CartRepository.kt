@@ -6,6 +6,8 @@ import com.example.myapp1.data.model.CartItem
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
+
+
 class CartRepository {
 
     private lateinit var sharedPreferences: SharedPreferences
@@ -75,10 +77,3 @@ class CartRepository {
         sharedPreferences.edit().putString("cart_items", itemsJson).apply()
     }
 }
-
-data class CartItem(
-    val productId: Int,
-    val productName: String,
-    val price: Int,
-    var quantity: Int
-)

@@ -8,7 +8,7 @@ import com.example.myapp1.R
 import com.example.myapp1.databinding.ActivityLoginBinding
 import com.example.myapp1.ui.baseactivity.BaseActivity
 import com.example.myapp1.ui.catalog.CatalogActivity
-import com.example.myapp1.ui.register.SignupActivity
+import com.example.myapp1.ui.register.RegisterActivity
 import com.example.myapp1.viewmodel.AuthViewModel
 
 class LoginActivity : BaseActivity() {
@@ -40,7 +40,7 @@ class LoginActivity : BaseActivity() {
         }
 
         binding.tvRegister.setOnClickListener {
-            startActivity(Intent(this, SignupActivity::class.java))
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
     }
 }

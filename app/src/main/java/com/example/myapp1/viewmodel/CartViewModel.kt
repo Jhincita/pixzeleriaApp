@@ -4,7 +4,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.myapp1.MyApplication
-import com.example.myapp1.data.repository.CartItem
+import com.example.myapp1.data.model.CartItem
+
 
 class CartViewModel : ViewModel() {
 

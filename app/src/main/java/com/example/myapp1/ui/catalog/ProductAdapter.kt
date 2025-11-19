@@ -27,7 +27,6 @@ class ProductAdapter(
     override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
         holder.bind(getItem(position))
 
-        // Animación al hacer scroll
         val animation = AnimationUtils.loadAnimation(holder.itemView.context, R.anim.slide_in_right)
         holder.itemView.startAnimation(animation)
     }
@@ -38,10 +37,9 @@ class ProductAdapter(
 
         fun bind(product: Product) {
             binding.apply {
-                tvProductName.text = product.name
-                tvProductDesc.text = product.desc
-                tvProductPrice.text = "$${product.price}"
-                ivProduct.setImageResource(product.imagen)
+                txtProductName.text = product.name
+                txtProductPrice.text = "$${product.price}"
+                // imgProduct.setImageResource(product.image)
 
                 btnAddToCart.setOnClickListener {
                     onAddToCart(product)
@@ -61,12 +59,10 @@ class ProductAdapter(
     }
 
     class ProductDiffCallback : DiffUtil.ItemCallback<Product>() {
-        override fun areItemsTheSame(oldItem: Product, newItem: Product): Boolean {
-            return oldItem.id == newItem.id
-        }
+        override fun areItemsTheSame(oldItem: Product, newItem: Product): Boolean =
+            oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: Product, newItem: Product): Boolean {
-            return oldItem == newItem
-        }
+        override fun areContentsTheSame(oldItem: Product, newItem: Product): Boolean =
+            oldItem == newItem
     }
 }
