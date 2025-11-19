@@ -12,4 +12,8 @@
     <color name="red_2">#F7E1E7</color>
     <color name="red_white">#F0F0F0</color>
     <color name="pizzacrust">#EDB96E</color>
+
+    <color name="pizzacrustsat">#EB9C68</color>
+
+    <color name="mozzarella">#FFEACC</color>
 </resources>

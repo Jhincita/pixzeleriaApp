@@ -3,20 +3,26 @@ package com.example.myapp1.ui.login
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.FrameLayout
+import com.example.myapp1.R
 import com.example.myapp1.databinding.ActivityLoginBinding
+import com.example.myapp1.ui.baseactivity.BaseActivity
 import com.example.myapp1.ui.catalog.CatalogActivity
+import com.example.myapp1.ui.register.SignupActivity
 import com.example.myapp1.viewmodel.AuthViewModel
 
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : BaseActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private val authViewModel: AuthViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityLoginBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+
+        setActivityLayout(R.layout.activity_login)
+
+        val container = findViewById<FrameLayout>(R.id.baseContainer)
+        binding = ActivityLoginBinding.inflate(layoutInflater, container, true)
 
         binding.btnLogin.setOnClickListener {
             val email = binding.etEmail.text.toString()
@@ -26,8 +32,7 @@ class LoginActivity : AppCompatActivity() {
 
         authViewModel.loginSuccess.observe(this) { success ->
             if (success) {
-                val intent = Intent(this, CatalogActivity::class.java)
-                startActivity(intent)
+                startActivity(Intent(this, CatalogActivity::class.java))
                 finish()
             } else {
                 binding.tvError.text = "Invalid credentials"
@@ -35,7 +40,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.tvRegister.setOnClickListener {
-            // Navigate to RegisterActivity
+            startActivity(Intent(this, SignupActivity::class.java))
         }
     }
 }
